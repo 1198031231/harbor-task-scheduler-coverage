@@ -1,0 +1,57 @@
+task_id: task-scheduler-coverage-target
+name: "Task Scheduler: Debug, Extend, and Reach Coverage Target"
+category: cpp-engineering
+difficulty: hard
+language: cpp
+build_system: cmake
+estimated_rounds: 22
+
+tags:
+  - cpp
+  - cpp17
+  - cmake
+  - testing
+  - google-test
+  - concurrency
+  - thread-pool
+  - code-coverage
+  - gcovr
+  - debugging
+  - memory-leak
+  - race-condition
+
+description: |
+  You are given a small C++17 task-scheduling library (header + static lib +
+  GoogleTest suite). The library compiles and the existing tests pass, but the
+  implementation hides several real engineering bugs, the test suite is far
+  too shallow, and the CMake coverage instrumentation is misconfigured.
+
+  Your job: read the code like an engineer, locate and fix every bug, add the
+  two missing features, and bring the public-API coverage up to the required
+  threshold — all verified by a single `scripts/check_coverage.sh` invocation.
+
+time_limit_minutes: 60
+
+pass_criteria:
+  - "All tests in ctest pass (including new ones you add)."
+  - "gcovr line coverage >= 75% and branch coverage >= 50% across src/."
+  - "Interface (src/) coverage >= 90% as asserted by assert_iface_coverage.py."
+  - "check_coverage.sh exits 0."
+
+assets:
+  - path: task-scheduler/
+    description: "The project you will modify."
+    writable: true
+  - path: scripts/check_coverage.sh
+    description: "Coverage verification entry point — run this to check your work."
+  - path: scripts/assert_iface_coverage.py
+    description: "Asserts the src/ coverage percentage threshold."
+
+hints:
+  - "Read README.md first for the public API surface."
+  - "Run ./scripts/check_coverage.sh early to see the current state."
+  - "Known user-reported symptoms are listed in instruction.md."
+
+reference_solution:
+  path: solution/reference/
+  description: "A complete correct implementation, used for grading only."
